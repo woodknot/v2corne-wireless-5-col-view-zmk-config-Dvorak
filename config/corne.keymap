@@ -32,6 +32,20 @@
 #define LH LT LM LB LTH
 #define RH RT RM RB RTH
 
+// Built-in mod-tap: used for Ctrl/Alt/Win (and Shift on Q/V) - deliberate holds.
+// balanced: only becomes the modifier if another key is pressed AND released
+//   while this key is still held (or it is held past tapping-term-ms),
+//   so typing rolls stay letters.
+// require-prior-idle-ms: pressed within 150ms of the previous key = always a tap,
+//   so mid-word rolls ("don't", "cover") can never become modifiers.
+// quick-tap-ms: tap then quickly press-and-hold = repeat the tap key.
+&mt {
+    flavor = "balanced";
+    tapping-term-ms = <250>;
+    require-prior-idle-ms = <150>;
+    quick-tap-ms = <175>;
+};
+
 / {
     chosen {
         zmk,physical-layout = &foostan_corne_5col_layout; // from the new version from tyeractive, tho doesn't seem to work with Nick's keymap editor
@@ -41,12 +55,16 @@
 
     behaviors {
 
+        // Thumb shift on Space and Del - fast shifting while typing.
+        // balanced: hold thumb + tap letter = shifted letter; rolling off the
+        //   thumb before releasing the letter = a normal space/del.
+        // No require-prior-idle-ms or quick-tap-ms here: both would stop shifting
+        //   straight after typing a space.
         space_shift: space_shift {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            flavor = "hold-preferred";
+            flavor = "balanced";
             tapping-term-ms = <200>;
-            hold-trigger-on-release;
             //hold-trigger-key-positions = < LH RH >; //<0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 ... 29>;
             bindings = <&kp>, <&kp>;
         };
@@ -304,7 +322,7 @@
                 &mt LALT SQT         &kp COMMA  &kp DOT       &kp P           &kp Y              &kp F        &kp G             &kp C        &kp R  &kp L
                 &kp A                &kp O      &kp E         &kp U           &kp I              &kp D        &kp H             &kp T        &kp N  &kp S
                 &mt LCTRL SEMICOLON  &mt LSHIFT Q      &kp J         &kp K           &kp X              &kp B        &kp M             &kp W        &mt RSHIFT V  &mt RCTRL Z
-                &mt LWIN TAB  &mt LSHIFT DEL  &lt 1 BACKSPACE    &lt 2 MINUS  &space_shift LSHFT SPACE  &lt 3 ENTER //&mt RSHIFT SPACE //&kp SPACE
+                &mt LWIN TAB  &space_shift LSHFT DEL  &lt 1 BACKSPACE    &lt 2 MINUS  &space_shift LSHFT SPACE  &lt 3 ENTER //&mt RSHIFT SPACE //&kp SPACE
             >;
         };
     
