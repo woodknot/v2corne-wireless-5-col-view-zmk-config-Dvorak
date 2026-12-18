@@ -71,17 +71,32 @@
             bindings = <&kp>, <&kp>;
         };
 
-        // Thumb shift on Space and Del - fast shifting while typing.
-        // balanced: hold thumb + tap letter = shifted letter; rolling off the
+        // Thumb shifts on Space (right) and Del (left) - fast shifting while typing.
+        // balanced: hold thumb + tap letter = shifted letter; a quick roll off the
         //   thumb before releasing the letter = a normal space/del.
-        // No require-prior-idle-ms or quick-tap-ms here: both would stop shifting
+        // tapping-term-ms 150: a thumb held 150ms+ is Shift whichever key is
+        //   released first (deliberate "that I" shifts), while quick typing taps
+        //   ("But even") stay space.
+        // No require-prior-idle-ms or quick-tap-ms: both would stop shifting
         //   straight after typing a space.
+
+        // Space: retro-tap - held past the term with no other key = still a space.
         space_shift: space_shift {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "balanced";
-            tapping-term-ms = <200>;
+            tapping-term-ms = <150>;
+            retro-tap;
             //hold-trigger-key-positions = < LH RH >; //<0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 ... 29>;
+            bindings = <&kp>, <&kp>;
+        };
+
+        // Del: no retro-tap, so holding it alone becomes Shift for Shift+click.
+        del_shift: del_shift {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <150>;
             bindings = <&kp>, <&kp>;
         };
 
@@ -338,7 +353,7 @@
                 &alt_mt LALT SQT     &kp COMMA  &kp DOT       &kp P           &kp Y              &kp F        &kp G             &kp C        &kp R  &kp L
                 &kp A                &kp O      &kp E         &kp U           &kp I              &kp D        &kp H             &kp T        &kp N  &kp S
                 &mt LCTRL SEMICOLON  &mt LSHIFT Q      &kp J         &kp K           &kp X              &kp B        &kp M             &kp W        &mt RSHIFT V  &mt RCTRL Z
-                &mt LWIN TAB  &space_shift LSHFT DEL  &lt 1 BACKSPACE    &lt 2 MINUS  &space_shift LSHFT SPACE  &lt 3 ENTER //&mt RSHIFT SPACE //&kp SPACE
+                &mt LWIN TAB  &del_shift LSHFT DEL  &lt 1 BACKSPACE    &lt 2 MINUS  &space_shift LSHFT SPACE  &lt 3 ENTER //&mt RSHIFT SPACE //&kp SPACE
             >;
         };
     
