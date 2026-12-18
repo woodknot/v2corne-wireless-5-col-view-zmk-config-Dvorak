@@ -80,18 +80,17 @@
         // No require-prior-idle-ms or quick-tap-ms: both would stop shifting
         //   straight after typing a space.
 
-        // Space: retro-tap - held past the term with no other key = still a space.
+        // Space: held past the term with no other key = a bare Shift (no space).
         space_shift: space_shift {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "balanced";
             tapping-term-ms = <150>;
-            retro-tap;
             //hold-trigger-key-positions = < LH RH >; //<0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 ... 29>;
             bindings = <&kp>, <&kp>;
         };
 
-        // Del: no retro-tap, so holding it alone becomes Shift for Shift+click.
+        // Del: same as Space for now; holding it alone becomes Shift for Shift+click.
         del_shift: del_shift {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
